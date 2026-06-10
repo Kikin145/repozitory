@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="cs">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bezpečný formulář</title>
+
+    <link href="./img/fontawesome-free-7.2.0-web/css/fontawesome.css" rel="stylesheet" />
+    <link href="./img/fontawesome-free-7.2.0-web/css/solid.css" rel="stylesheet" />
+
+<style>
+
+:root{
+    --primary-color:#1e90ff;
+    --secondary-color:#0f172a;
+    --bg-color:#f1f5f9;
+    --white:#ffffff;
+    --gray:#64748b;
+    --danger:#ef4444;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#1e90ff,#2563eb);
+    min-height:100vh;
+    padding:40px 20px;
+    color:var(--secondary-color);
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+}
+
+/* TABULKA */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    border-radius:20px;
+    overflow:hidden;
+    margin-bottom:35px;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(12px);
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+td, th{
+    padding:18px;
+    text-align:center;
+    color:white;
+    border:1px solid rgba(255,255,255,0.15);
+}
+
+th{
+    background:rgba(0,0,0,0.25);
+    transition:0.3s;
+}
+
+td{
+    background:rgba(255,255,255,0.08);
+    transition:0.3s;
+}
+
+th:hover,
+td:hover{
+    background:rgba(0,0,0,0.4);
+}
+
+img{
+    max-width:180px;
+    border-radius:12px;
+}
+
+/* FORMULÁŘ */
+
+h1{
+    text-align:center;
+    color:white;
+    margin-bottom:20px;
+    font-size:2.3rem;
+}
+
+#form{
+    background:white;
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.2);
+}
+
+.form-group{
+    margin-bottom:22px;
+}
+
+label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:bold;
+}
+
+input{
+    width:100%;
+    padding:14px;
+    border:2px solid #dbeafe;
+    border-radius:12px;
+    font-size:1rem;
+    transition:0.3s;
+}
+
+input:focus{
+    outline:none;
+    border-color:#1e90ff;
+    box-shadow:0 0 0 4px rgba(30,144,255,0.2);
+}
+
+.checkbox-group{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.checkbox-group input{
+    width:auto;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(135deg,#1e90ff,#2563eb);
+    color:white;
+    font-size:1rem;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 20px rgba(37,99,235,0.4);
+}
+
+.info{
+    margin-top:15px;
+    color:var(--gray);
+    font-size:0.9rem;
+}
+
+.error{
+    color:var(--danger);
+    margin-top:5px;
+    font-size:0.9rem;
+}
+
+.success{
+    margin-top:20px;
+    padding:14px;
+    border-radius:12px;
+    background:#dcfce7;
+    color:#166534;
+    display:none;
+}
+
+@media(max-width:600px){
+
+    td, th{
+        padding:12px;
+        font-size:0.9rem;
+    }
+
+    #form{
+        padding:25px;
+    }
+
+    h1{
+        font-size:1.8rem;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- TABULKA -->
+
+    <table>
+
+        <tr>
+            <td colspan="3" style="font-size:2rem;font-weight:bold;">
+                Name
+            </td>
+        </tr>
+
+        <tr>
+            <td colspan="3">
+                <img src="./img/LogoIT.jpg" alt="Logo">
+            </td>
+        </tr>
+
+        <tr>
+            <th>90</th>
+            <th>80</th>
+            <th>70</th>
+        </tr>
+
+        <tr>
+
+            <th>
+                Strenght
+                <i class="fa-solid fa-hand-fist fa-beat"></i>
+            </th>
+
+            <th>
+                Dexterity
+                <i class="fa-solid fa-angles-right fa-fade"></i>
+            </th>
+
+            <th>
+                Skills
+                <i class="fa-solid fa-display fa-spin"></i>
+            </th>
+
+        </tr>
+
+    </table>
+
+    <!-- FORM -->
+
+    <h1>Bezpečný formulář</h1>
+
+    <form id="form" novalidate>
+
+        <div class="form-group">
+            <label for="name">Jméno*</label>
+
+            <input
+                type="text"
+                id="name"
+                maxlength="40"
+                autocomplete="name"
+                required
+                placeholder="Karel">
+
+            <div class="error" id="nameError"></div>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email*</label>
+
+            <input
+                type="email"
+                id="email"
+                maxlength="80"
+                autocomplete="email"
+                required
+                placeholder="karel.novak@gmail.com">
+
+            <div class="error" id="emailError"></div>
+        </div>
+
+        <div class="form-group">
+            <label for="phone">Telefon</label>
+
+            <input
+                type="text"
+                id="phone"
+                maxlength="18"
+                autocomplete="tel"
+                placeholder="+420 777 888 999">
+
+            <div class="error" id="phoneError"></div>
+        </div>
+
+        <div class="form-group">
+            <label for="age">Věk*</label>
+
+            <input
+                type="number"
+                id="age"
+                min="18"
+                max="85"
+                required
+                placeholder="20">
+
+            <div class="error" id="ageError"></div>
+        </div>
+
+        <div class="form-group">
+            <label for="color">Oblíbená barva</label>
+
+            <input
+                type="color"
+                id="color">
+        </div>
+
+        <div class="checkbox-group">
+            <input type="checkbox" id="agree">
+            <label for="agree">Souhlasím s podmínkami</label>
+        </div>
+
+        <button type="submit">
+            Odeslat formulář
+        </button>
+
+        <p class="info">
+            Pole označená * jsou povinná.
+        </p>
+
+        <div class="success" id="successMessage">
+            Formulář byl bezpečně odeslán.
+        </div>
+
+    </form>
+
+</div>
+
+<script>
+
+const form = document.getElementById("form");
+
+const nameInput = document.getElementById("name");
+const emailInput = document.getElementById("email");
+const phoneInput = document.getElementById("phone");
+const ageInput = document.getElementById("age");
+
+const successMessage = document.getElementById("successMessage");
+
+// ERRORY
+const nameError = document.getElementById("nameError");
+const emailError = document.getElementById("emailError");
+const phoneError = document.getElementById("phoneError");
+const ageError = document.getElementById("ageError");
+
+// SANITIZACE
+function sanitize(value){
+
+    return value
+        .replace(/</g, "")
+        .replace(/>/g, "")
+        .replace(/script/gi, "")
+        .replace(/javascript:/gi, "")
+        .replace(/onerror/gi, "")
+        .replace(/onclick/gi, "")
+        .trim();
+}
+
+// RESET CHYB
+function clearErrors(){
+
+    nameError.textContent = "";
+    emailError.textContent = "";
+    phoneError.textContent = "";
+    ageError.textContent = "";
+
+    successMessage.style.display = "none";
+}
+
+// VALIDACE
+form.addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    clearErrors();
+
+    // SANITIZACE
+    nameInput.value = sanitize(nameInput.value);
+    emailInput.value = sanitize(emailInput.value);
+    phoneInput.value = sanitize(phoneInput.value);
+
+    let valid = true;
+
+    // JMÉNO
+    const nameRegex = /^[A-Za-zÁ-ž\s]{2,40}$/;
+
+    if(!nameRegex.test(nameInput.value)){
+
+        nameError.textContent =
+            "Jméno může obsahovat pouze písmena.";
+
+        valid = false;
+    }
+
+    // EMAIL
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if(!emailRegex.test(emailInput.value)){
+
+        emailError.textContent =
+            "Zadejte platný email.";
+
+        valid = false;
+    }
+
+    // TELEFON
+    const phoneRegex = /^[0-9+\s]{9,18}$/;
+
+    if(
+        phoneInput.value !== "" &&
+        !phoneRegex.test(phoneInput.value)
+    ){
+
+        phoneError.textContent =
+            "Neplatné telefonní číslo.";
+
+        valid = false;
+    }
+
+    // VĚK
+    const age = parseInt(ageInput.value);
+
+    if(age < 18 || age > 85 || isNaN(age)){
+
+        ageError.textContent =
+            "Věk musí být mezi 18 a 85.";
+
+        valid = false;
+    }
+
+    // HOTOVO
+    if(valid){
+
+        successMessage.style.display = "block";
+
+        // ODESLÁNÍ
+        // form.submit();
+
+        console.log("Bezpečně odesláno");
+    }
+
+});
+
+</script>
+
+</body>
+</html>
